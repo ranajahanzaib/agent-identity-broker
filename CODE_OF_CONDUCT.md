@@ -59,9 +59,13 @@ representative at an online or offline event.
 ## Enforcement
 
 Instances of abusive, harassing, or otherwise unacceptable behavior may be
-reported to the community leaders responsible for enforcement at
-[INSERT CONTACT METHOD].
-All complaints will be reviewed and investigated promptly and fairly.
+reported to the project owner through the contact options on the [project owner's
+GitHub profile](https://github.com/ranajahanzaib). Please do not publish personal
+information in public issues. Security vulnerabilities should be reported
+through the private process in [SECURITY.md](.github/SECURITY.md).
+
+Reports will be reviewed and handled with respect for the privacy of everyone
+involved.
 
 All community leaders are obligated to respect the privacy and security of the
 reporter of any incident.

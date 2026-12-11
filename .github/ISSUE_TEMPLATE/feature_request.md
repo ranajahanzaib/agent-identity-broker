@@ -1,19 +1,17 @@
 ---
 name: Feature request
-about: Suggest an idea for this project
+about: Propose a change to the broker or its local developer workflow
 title: ''
 labels: enhancement
 assignees: ''
 ---
 
-**Is your feature request related to a problem? Please describe.**
-A clear and concise description of what the problem is. Ex. I'm always frustrated when [...]
+## Use case
+What workflow or problem should this feature address?
 
-**Describe the solution you'd like**
-A clear and concise description of what you want to happen.
+## Proposed behavior
 
-**Describe alternatives you've considered**
-A clear and concise description of any alternative solutions or features you've considered.
+## Security and operational impact
+Describe any new access, trust, data, or deployment requirements.
 
-**Additional context**
-Add any other context or screenshots about the feature request here.
+## Alternatives and additional context

@@ -1,26 +1,25 @@
 ---
 name: Bug report
-about: Create a report to help us improve
+about: Report behavior that differs from the documented local prototype
 title: ''
 labels: bug
 assignees: ''
 ---
 
-**Describe the bug**
-A clear and concise description of what the bug is.
+## Bug description
+What happened?
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Go to '...'
-2. Click on '....'
-3. See error
+## Reproduction steps
+1.
+2.
+3.
 
-**Expected behavior**
-A clear and concise description of what you expected to happen.
+## Expected behavior
 
-**Environment**
-- OS: [e.g. macOS 26.4.1, Windows 11, Ubuntu 24.04.4]
-- Version: [e.g. 1.0.0]
+## Environment
+- Operating system and version:
+- Node.js and pnpm versions:
+- Commit or release:
 
-**Additional context**
-Add any other context or screenshots here.
+## Additional context
+Remove tokens, private keys, personal data, and other secrets from logs or screenshots before attaching them.
