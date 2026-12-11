@@ -1,0 +1,15 @@
+PRAGMA foreign_keys = ON;
+CREATE TABLE organizations (id TEXT PRIMARY KEY, name TEXT NOT NULL, suspended INTEGER NOT NULL DEFAULT 0 CHECK (suspended IN (0,1)), created_at TEXT NOT NULL);
+CREATE TABLE humans (id TEXT PRIMARY KEY, org_id TEXT NOT NULL REFERENCES organizations(id), display_name TEXT NOT NULL, issuer TEXT NOT NULL, subject TEXT NOT NULL, UNIQUE(issuer, subject));
+CREATE TABLE agents (id TEXT PRIMARY KEY, org_id TEXT NOT NULL REFERENCES organizations(id), name TEXT NOT NULL, description TEXT NOT NULL, max_scopes TEXT NOT NULL, enabled INTEGER NOT NULL DEFAULT 1 CHECK (enabled IN (0,1)));
+CREATE TABLE runs (id TEXT PRIMARY KEY, org_id TEXT NOT NULL REFERENCES organizations(id), human_id TEXT NOT NULL REFERENCES humans(id), agent_id TEXT NOT NULL REFERENCES agents(id), task TEXT NOT NULL, status TEXT NOT NULL CHECK (status IN ('CREATED','ATTESTED','ACTIVE','COMPLETED','REVOKED','FAILED')), key_thumbprint TEXT NOT NULL, attestation_level TEXT NOT NULL, created_at TEXT NOT NULL, expires_at TEXT NOT NULL, revoked_at TEXT);
+CREATE INDEX runs_org_status ON runs(org_id, status, expires_at);
+CREATE TABLE resources (id TEXT PRIMARY KEY, org_id TEXT NOT NULL REFERENCES organizations(id), name TEXT NOT NULL, audience TEXT NOT NULL UNIQUE, enabled INTEGER NOT NULL DEFAULT 1 CHECK (enabled IN (0,1)));
+CREATE TABLE delegations (id TEXT PRIMARY KEY, org_id TEXT NOT NULL REFERENCES organizations(id), human_id TEXT NOT NULL REFERENCES humans(id), agent_id TEXT NOT NULL REFERENCES agents(id), run_id TEXT NOT NULL REFERENCES runs(id), task TEXT NOT NULL, audience TEXT NOT NULL, scopes TEXT NOT NULL, status TEXT NOT NULL CHECK (status IN ('ACTIVE','EXPIRED','REVOKED','DENIED')), expires_at TEXT NOT NULL, created_at TEXT NOT NULL, revoked_at TEXT);
+CREATE INDEX delegations_org_status ON delegations(org_id, status, expires_at);
+CREATE TABLE issued_tokens (jti TEXT PRIMARY KEY, org_id TEXT NOT NULL REFERENCES organizations(id), run_id TEXT NOT NULL REFERENCES runs(id), delegation_id TEXT NOT NULL REFERENCES delegations(id), audience TEXT NOT NULL, scopes TEXT NOT NULL, issued_at TEXT NOT NULL, expires_at TEXT NOT NULL, revoked_at TEXT);
+CREATE TABLE authorization_decisions (id TEXT PRIMARY KEY, org_id TEXT NOT NULL REFERENCES organizations(id), correlation_id TEXT NOT NULL, run_id TEXT, jti TEXT, resource TEXT NOT NULL, tool TEXT NOT NULL, verdict TEXT NOT NULL, reason TEXT NOT NULL, created_at TEXT NOT NULL);
+CREATE INDEX decisions_org_created ON authorization_decisions(org_id, created_at DESC);
+CREATE TABLE audit_events (id TEXT PRIMARY KEY, org_id TEXT NOT NULL REFERENCES organizations(id), event_type TEXT NOT NULL, correlation_id TEXT NOT NULL, actor_id TEXT, subject_id TEXT, run_id TEXT, details TEXT NOT NULL, previous_hash TEXT NOT NULL, event_hash TEXT NOT NULL, created_at TEXT NOT NULL);
+CREATE INDEX audit_org_created ON audit_events(org_id, created_at DESC);
+CREATE TABLE dpop_replays (jkt TEXT NOT NULL, proof_id TEXT NOT NULL, expires_at TEXT NOT NULL, PRIMARY KEY(jkt, proof_id));
