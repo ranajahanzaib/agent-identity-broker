@@ -74,3 +74,10 @@ yarn-error.log*
 venv
 
 PLAN.md
+
+.pnpm-store
+.local/
+.dev.vars
+apps/*/.dev.vars
+apps/*/.wrangler
+apps/*/dist
