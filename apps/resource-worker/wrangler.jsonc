@@ -1,0 +1,13 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "agent-identity-resource",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-09",
+  "observability": { "enabled": true },
+  "services": [{ "binding": "BROKER", "service": "agent-identity-broker" }],
+  "vars": { "AUDIENCE": "urn:agent-broker:resource:documents" },
+  "env": {
+    "staging": { "vars": { "AUDIENCE": "urn:agent-broker:resource:documents" } },
+    "production": { "vars": { "AUDIENCE": "urn:agent-broker:resource:documents" } }
+  }
+}

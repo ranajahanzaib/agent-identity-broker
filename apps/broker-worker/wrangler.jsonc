@@ -1,0 +1,14 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "agent-identity-broker",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-09",
+  "observability": { "enabled": true },
+  "d1_databases": [{ "binding": "DB", "database_name": "broker-db", "database_id": "local-only-placeholder", "migrations_dir": "../../migrations" }],
+  "services": [{ "binding": "RESOURCE", "service": "agent-identity-resource" }],
+  "vars": { "ISSUER": "http://localhost:8787", "DEMO_MODE": "true" },
+  "env": {
+    "staging": { "vars": { "ISSUER": "https://broker-staging.example.invalid", "DEMO_MODE": "false" } },
+    "production": { "vars": { "ISSUER": "https://broker.example.invalid", "DEMO_MODE": "false" } }
+  }
+}
