@@ -1,0 +1,1 @@
+{"name":"@broker/cli","private":true,"type":"module","bin":{"agent-broker":"bin/agent-broker.mjs"},"scripts":{"start":"tsx src/index.ts"}}
