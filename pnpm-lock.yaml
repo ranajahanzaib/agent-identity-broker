@@ -34,8 +34,8 @@ importers:
         specifier: ^1.13.2
         version: 1.13.2(@types/node@26.6.12)(vitest@5.1.2(@types/node@26.6.12)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(tsx@4.23.16)))
       '@cloudflare/workers-types':
-        specifier: ^5.20261207.1
-        version: 5.20261207.1
+        specifier: ^5.20261217.1
+        version: 5.20261217.1
       '@eslint/js':
         specifier: ^10.0.1
         version: 10.0.1(eslint@10.17.0)
