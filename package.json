@@ -39,7 +39,7 @@
   },
   "devDependencies": {
     "@broker/cli": "workspace:^",
-    "@cloudflare/vitest-plugin": "^1.11.1",
+    "@cloudflare/vitest-plugin": "^1.13.2",
     "@cloudflare/workers-types": "^5.20261207.1",
     "@eslint/js": "^10.0.1",
     "@types/react": "^19.3.3",
